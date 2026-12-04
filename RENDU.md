@@ -44,13 +44,16 @@
 ## Exercice 5 — Scaling & mises à jour
 
 9. Sur quels nœuds se trouvent vos 3 réplicas ? Collez la sortie de `kubectl get pods -l app=site -o wide`.
-   ```
+   >'NAME                    READY   STATUS    RESTARTS   AGE   IP          NODE               NOMINATED NODE   READINESS GATES
+site-5cc664db9c-cscql   1/1     Running   0          67s   10.42.2.8   k3d-lab-agent-0    <none>           <none>
+site-5cc664db9c-ncqm2   1/1     Running   0          42s   10.42.1.6   k3d-lab-server-0   <none>           <none>
+site-5cc664db9c-rkdmk   1/1     Running   0          49s   10.42.0.8   k3d-lab-agent-1    <none>           <none>'
 
-   ```
+
 10. Avec l'image `nginx:9.99`, quel statut avait le pod ? Quelle commande vous a donné la cause ?
-    >
+    >Le pod était en ErrImagePull puis ImagePullBackOff. C'est la commande kubectl describe pod  qui montre la cause : l'image nginx:9.99 n'existe pas.
 11. Pendant la panne, le site restait-il accessible ? Pourquoi ?
-    >
+    >oui, le site restait accessible. Pendant une mise à jour, Kubernetes ne supprime pas les anciens pods tant que les nouveaux ne sont pas prêts. Les nouveaux ne démarrant jamais, les anciens pods en nginx:1.28 ont continué à servir le site.
 
 ## Exercice 6 — Portainer & Mario
 
