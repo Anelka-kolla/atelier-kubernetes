@@ -58,9 +58,9 @@ site-5cc664db9c-rkdmk   1/1     Running   0          49s   10.42.0.8   k3d-lab-a
 ## Exercice 6 — Portainer & Mario
 
 12. URL publique de votre Mario :
-    >
+    >https://studious-pancake-q7wwjv5xwqx9cxrqv-8585.app.github.dev/
 13. Retrouvez le Deployment `mario` en ligne de commande. Portainer et `kubectl` parlent-ils au même composant ? Lequel ?
-    >
+    >J'ai retrouvé le Deployment mario avec la commande kubectl get deploy mario -o yaml, alors que je l'avais créé avec Portainer. Oui, Portainer et kubectl parlent au même composant : l'API Server du cluster, qui tourne sur le nœud control-plane.
 
 ## Bonus (facultatif)
 
