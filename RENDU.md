@@ -2,38 +2,44 @@
 
 > Complétez ce fichier au fil de l'atelier, puis faites un commit et un push (voir la section « Rendu » du README).
 
-**Nom / Prénom :**
-**Groupe :**
+**Nom / Prénom :MAPA KOLLA ANELKA**
+**Groupe :RS3**
 
 ---
 
 ## Exercice 1 — Cluster
 
-1. Combien de nœuds affiche `kubectl get nodes` ? Quel est le rôle de chacun ?
-   >
+1. Combien de nœuds affiche? 3. Quel est le rôle de chacun ?
+   > k3d-lab-server-0 (role: controle-plane, le chef)
+   >k3d-lab-agent-0 (worker fait tourner mes applis)
+   > k3d-lab-agent-1(worker qui fait tourner mes applis)
+   
 2. Que montre `docker ps` ? Qu'est-ce qu'un « nœud » dans k3d, concrètement ?
-   >
+   >docker ps montre un conteneur Docker par nœud (+ un conteneur serverlb, le load balancer)
 
 ## Exercice 2 — Premier déploiement
 
 3. Quels objets Kubernetes ont été créés par `kubectl create deployment` ? (indice : `kubectl get all`)
-   >
+   >Deployement
+   >replicaset
+   >pod(service web)
 4. Vous avez supprimé le pod `web-...` : que s'est-il passé, et pourquoi ?
-   >
+   >le pod a été recréé automatiquement, avec un nouveau nom
+   >Pourquoi ? Le Deployment demande 1 pod en permanence: quand on en supprime un, Kubernetes voit qu'il en manque un et en relance un nouveau.
 
 ## Exercice 3 — Modifier un conteneur en direct
 
 5. Après suppression du pod, votre message « Bienvenue... » a-t-il survécu ? Pourquoi ?
-   >
+   >Non. Le nouveau pod repart de l'image nginx d'origine, donc ma modification a été perdue. Les changements faits dans un conteneur ne sont pas gardés.
 6. Pourquoi le `port-forward` a-t-il cessé de fonctionner après la suppression du pod ?
-   >
+   >Le port-forward était relié à l'ancien pod. Quand ce pod a été supprimé, le tunnel s'est coupé. Il faut le relancer pour qu'il se connecte au nouveau pod.
 
 ## Exercice 4 — Déclaratif
 
 7. Quelle différence entre `kubectl create` et `kubectl apply` ?
-   >
+   >kubectl create crée un objet une seule fois. S'il existe déjà, ça donne une erreur. kubectl apply lit un fichier YAML : il crée l'objet s'il n'existe pas, et le met à jour s'il existe déjà.
 8. À quoi sert le `selector` d'un Service ? Que se passe-t-il s'il ne correspond à aucun pod ?
-   >
+   >Le selector sert à dire au Service vers quels pods envoyer le trafic, grâce à leur label (ici app: site). S'il ne trouve aucun pod, le Service n'envoie le trafic nulle part et le site ne répond pas.
 
 ## Exercice 5 — Scaling & mises à jour
 
